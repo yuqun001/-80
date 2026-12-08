@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "boards": [
+    {
+      "id": "3f93b177-b149-4cee-97d2-fb650ef0fc57",
+      "name": "Untitled"
+    }
+  ],
+  "documents": [
+    {
+      "id": "03e69bee-6ced-4019-bfd6-be01ae77d4df",
+      "title": "林海 1983 · 全模型视觉重构"
+    }
+  ],
+  "mainDocumentId": "03e69bee-6ced-4019-bfd6-be01ae77d4df"
+}

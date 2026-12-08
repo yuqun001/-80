@@ -1,0 +1,16 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# OhMyGame local editor workspace metadata & scratch
+.ohmygame/
+
+# Large intermediate Blender project caches/backups
+# (Final exported GLBs live in public/assets/models/, reproducible scripts in tools/art-rebuild/)
+blender-assets/
+*.blend1
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log

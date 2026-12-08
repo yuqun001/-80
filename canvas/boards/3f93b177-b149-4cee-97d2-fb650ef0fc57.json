@@ -1,0 +1,207 @@
+{
+  "version": 2,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "nodes": [
+    {
+      "id": "949e51b6-d9ba-45c1-b3f9-63281d4c703b",
+      "type": "image",
+      "position": {
+        "x": 96,
+        "y": 96
+      },
+      "data": {
+        "prompt": "GTA San Andreas style comic-panel split cover art for a 1980s Northeastern China winter hunting open-world game titled LINHAI 1983, bold black ink comic frames with warm retro painted illustration style: center panel a rugged 1980s Chinese hunter in a fur ushanka hat and olive green quilted cotton coat aiming an old double-barrel hunting shotgun in snowy pine forest; side panel a loyal black-and-tan Chinese hunting dog barking in snow; bottom panel a vintage green 1980s Chinese walking tractor loaded with firewood and supplies racing down a snowy village dirt road past red-brick cottages with smoking chimneys and red enamel village signs; golden winter sunset light, crisp retro PS2 box art aesthetic, no text, no watermark",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "params": {
+          "resolution": "1K",
+          "aspectRatio": "1:1"
+        },
+        "images": [],
+        "assetId": "d21a8291-18f7-493c-8a4e-cac3c769ca49"
+      },
+      "title": "Linhai 1983 GTA Cover Art"
+    },
+    {
+      "id": "3f08fb5a-c8a3-4ade-92c2-1b0ac265960d",
+      "type": "image",
+      "position": {
+        "x": 656,
+        "y": 96
+      },
+      "data": {
+        "prompt": "Clean 3D game asset concept sheet of a vintage 1980s Chinese green walking tractor with small wooden cargo trailer (手扶拖拉机), chunky PS2 low-poly game vehicle style, dark olive-green painted metal body with worn rust edges, thick rubber tires, iron handlebar steering, wooden slat bed at back, single bright headlamp, three-quarter front view centered on a pure plain white background, studio lighting, crisp silhouette, no text, no ground shadow clutter",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "params": {
+          "resolution": "1K",
+          "aspectRatio": "1:1"
+        },
+        "images": [],
+        "assetId": "d0ee901e-6990-48f2-bd2c-c96c1d39da1d"
+      },
+      "title": "1980s Walking Tractor Ref"
+    },
+    {
+      "id": "d25921fd-bc6a-4483-8e81-0bf6007593ad",
+      "type": "image",
+      "position": {
+        "x": 1216,
+        "y": 96
+      },
+      "data": {
+        "prompt": "Clean 3D game asset concept of a bulky wild Siberian boar (野猪) for a retro PS2 low-poly 3D hunting game, dark brown bristly fur, curved white tusks, stocky muscular silhouette, standing in neutral side three-quarter pose on a pure plain white background, crisp stylized retro game textures, no text, no background clutter",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "params": {
+          "resolution": "1K",
+          "aspectRatio": "1:1"
+        },
+        "images": [],
+        "assetId": "5518a905-6a66-46b4-ba32-0c8c367a1b79"
+      },
+      "title": "Wild Boar 3D Ref"
+    },
+    {
+      "id": "7072f6fd-0751-40c9-928b-7c14c6a38f90",
+      "type": "model-3d",
+      "position": {
+        "x": 1776,
+        "y": 96
+      },
+      "data": {
+        "operation": "image",
+        "model": {
+          "provider": "cloud-hyper3d",
+          "id": "Gen-2.5-Medium"
+        },
+        "params": {
+          "targetPolycount": 4000,
+          "texture": true,
+          "pbr": true
+        },
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "3f08fb5a-c8a3-4ade-92c2-1b0ac265960d"
+          }
+        ]
+      },
+      "title": "1980s Walking Tractor GLB"
+    },
+    {
+      "id": "2f971061-d441-4055-ab66-20dfb53ed6eb",
+      "type": "model-3d",
+      "position": {
+        "x": 2336,
+        "y": 96
+      },
+      "data": {
+        "operation": "image",
+        "model": {
+          "provider": "cloud-hyper3d",
+          "id": "Gen-2.5-Medium"
+        },
+        "params": {
+          "targetPolycount": 3500,
+          "texture": true,
+          "pbr": true
+        },
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "d25921fd-bc6a-4483-8e81-0bf6007593ad"
+          }
+        ]
+      },
+      "title": "Wild Boar 3D GLB"
+    },
+    {
+      "id": "f53417dc-ca06-4b37-aa45-66687322ee23",
+      "type": "image",
+      "position": {
+        "x": 2896,
+        "y": 96
+      },
+      "title": "Hunter Portrait 1983",
+      "data": {
+        "prompt": "Retro 1980s Chinese oil-painted character portrait icon of a rugged Northeastern Chinese hunter man in his 30s wearing a brown fur ushanka hat and olive green quilted cotton coat, determined warm eyes, slight stubble, rosy winter cheeks, snowy pine twilight background, GTA San Andreas stylized comic ink outline, centered square bust portrait, crisp high contrast, no text, no watermark",
+        "images": [],
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "params": {
+          "resolution": "1K",
+          "aspectRatio": "1:1"
+        },
+        "assetId": "48688508-a036-4a95-9cd1-a779c8df7a72"
+      }
+    },
+    {
+      "id": "document-5d2774a6",
+      "type": "document",
+      "position": {
+        "x": 3456,
+        "y": 96
+      },
+      "title": "林海 1983 · 全模型视觉重构",
+      "data": {
+        "documentId": "03e69bee-6ced-4019-bfd6-be01ae77d4df"
+      }
+    },
+    {
+      "id": "asset-a881fb84",
+      "type": "asset",
+      "position": {
+        "x": 4016,
+        "y": 96
+      },
+      "title": "陈大山 · GPT 3D人物设计",
+      "description": "GPT生成的人物视觉设定：全身、背面与面部特写。用于后续模型重构参考。",
+      "data": {
+        "assetId": "d29208e8-e955-4748-ba3f-a4a00ebfe65b",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "asset-6ed5d517",
+      "type": "asset",
+      "position": {
+        "x": 4576,
+        "y": 96
+      },
+      "title": "靠山屯 · GPT完整村庄设计",
+      "description": "1983东北雪乡高位鸟瞰；院落、供销社、伐木场、林铁、冰河木桥。后续建模参考，尚未替换运行时地图。",
+      "data": {
+        "assetId": "599c7d7e-2660-4190-977a-0b5f683e1ce1",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "asset-b36cd052",
+      "type": "asset",
+      "position": {
+        "x": 5136,
+        "y": 96
+      },
+      "title": "北山猎场 · GPT山林地图设计",
+      "description": "衔接村北木桥；白桦浅山、红松深林、瞭望塔、野猪活动地与老参谷。后续地形建模参考，非精确坐标地图。",
+      "data": {
+        "assetId": "ce6125e1-6ff0-4a69-bbf5-6f242882657d",
+        "mediaType": "image"
+      }
+    }
+  ],
+  "edges": [],
+  "id": "3f93b177-b149-4cee-97d2-fb650ef0fc57"
+}

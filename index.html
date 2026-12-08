@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>林海 1983：靠山屯猎王</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- WebGL Viewport -->
+      <div id="viewport" aria-label="林海 1983 游戏画面"></div>
+
+      <!-- Title / Start Overlay (GTA Collector Cover Showcase) -->
+      <div id="title-screen" class="overlay title-screen">
+        <div class="title-backdrop">
+          <img src="./assets/cover-1983.png" alt="林海 1983 封面" class="title-cover-img" />
+          <div class="title-vignette"></div>
+          <div class="film-grain"></div>
+        </div>
+
+        <div class="title-stamp">★ 1983 · 大兴安岭靠山屯 ★</div>
+
+        <div class="title-layout">
+          <div class="title-hero-block">
+            <div class="title-kicker">复古 3D 开放世界 · 东北雪原致富沙盒</div>
+            <h1 class="title-logo">林海 <span>1983</span></h1>
+            <p class="title-sub">重生大雪封山之夜——端土铳、牵大黑、飙手扶拖拉机、采百年老山参、盖全屯头号红砖大瓦房！</p>
+
+            <div class="title-actions">
+              <button id="btn-start" class="btn-primary">
+                <span class="btn-star">★</span> 踏入 1983 雪原
+              </button>
+              <button id="btn-continue" class="btn-secondary hidden">继续上次存档</button>
+              <button id="btn-controls-toggle" class="btn-ghost">操作键位</button>
+            </div>
+          </div>
+
+          <div class="title-profile-card">
+            <img src="./assets/hunter-portrait.png" alt="陈大山" class="portrait-thumb" />
+            <div class="profile-meta">
+              <div class="profile-name">陈大山 · 靠山屯</div>
+              <div class="profile-tags">
+                <span>可进出 1983 实景房屋</span>
+                <span>12 步渐进短剧主线</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="title-controls-card" class="controls-card hidden">
+          <div class="controls-grid">
+            <div><kbd>W A S D</kbd> 走路 / 驾驶 &nbsp; <kbd>Shift</kbd> 奔跑 / 开镜屏息</div>
+            <div><kbd>空格</kbd> 跳跃 / 驾车手刹 &nbsp; <kbd>C / Ctrl</kbd> 蹲伏潜行</div>
+            <div><kbd>右键 / V</kbd> 光学瞄准镜（<kbd>滚轮</kbd> 调倍）&nbsp; <kbd>左键</kbd> 开火</div>
+            <div><kbd>鼠标</kbd> 转动视角（点击画面锁定）</div>
+            <div><kbd>F</kbd> 上下拖拉机 / 二八大杠 &nbsp; <kbd>E</kbd> 拾取 / 交互</div>
+            <div><kbd>G</kbd> 吹口哨叫大黑扑猎 &nbsp; <kbd>Tab</kbd> 重生记忆</div>
+            <div><kbd>1 2 3</kbd> 切换猎枪 &nbsp; <kbd>Q</kbd> 吃烤红薯回温</div>
+            <div><kbd>M</kbd> 音效开关 &nbsp; <kbd>Esc</kbd> 暂停菜单</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Gameplay HUD -->
+      <div id="hud" class="hud hidden">
+        <!-- Top-Left: Enamel Zone Plaque & Mission Slip -->
+        <div class="hud-top-left">
+          <div id="zone-pill" class="zone-pill">
+            <span class="zone-rivet"></span>
+            <span id="zone-text">靠山屯 · 村口</span>
+          </div>
+          <div id="mission-card" class="mission-card">
+            <div class="mission-head">
+              <span class="mission-star">★</span>
+              <span id="mission-act" class="mission-tag">序幕 · 第 1/12 步</span>
+              <span id="mission-title" class="mission-title">炕头探病：询问秀兰</span>
+            </div>
+            <div id="mission-desc" class="mission-desc">在屋里走到炕边，按 [E] 与【媳妇秀兰】交谈，查看发高烧的小花。</div>
+            <div class="mission-progress-track" aria-label="主线故事进度">
+              <div id="mission-progress-fill" class="mission-progress-fill" style="width: 8%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top-Right: Authentic GTA SA 1983 Cluster -->
+        <div class="hud-top-right">
+          <div class="gta-header-row">
+            <div class="gta-money-wrap">
+              <span class="money-kicker">大团结</span>
+              <span id="hud-cash" class="money-value">¥00012</span>
+            </div>
+            <div class="weapon-medallion" title="按 1/2/3 切枪">
+              <div id="hud-weapon-svg" class="weapon-svg"></div>
+              <div class="weapon-caption">
+                <span id="hud-weapon-name" class="weapon-name">单管土铳</span>
+                <span id="hud-ammo" class="weapon-ammo">1 / 18</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gta-mid-row">
+            <div class="hunter-badge">
+              <img src="./assets/hunter-portrait.png" alt="陈大山" class="hud-avatar" />
+              <div class="bars-stack">
+                <div class="bar-row">
+                  <span class="bar-label">血</span>
+                  <div class="bar-track"><div id="bar-hp" class="bar-fill hp" style="width:100%"></div></div>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">温</span>
+                  <div class="bar-track"><div id="bar-warmth" class="bar-fill warmth" style="width:100%"></div></div>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">力</span>
+                  <div class="bar-track"><div id="bar-stamina" class="bar-fill stamina" style="width:100%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gta-stars-row">
+            <span class="stars-label">屯里名声</span>
+            <div class="reputation-stars" id="hud-stars" title="屯里名声">★☆☆☆☆</div>
+          </div>
+
+          <div class="gta-meta-row">
+            <span id="hud-stance" class="meta-chip stance">站立</span>
+            <span id="hud-weather" class="meta-chip">晴冷 · -14°C</span>
+            <span id="hud-bag" class="meta-chip">背篓 0/4</span>
+            <span id="hud-food" class="meta-chip hot">红薯×2 [Q]</span>
+          </div>
+
+          <div class="hud-quick-btns">
+            <button id="btn-hud-memory" class="mini-btn gold" title="重生记忆 [Tab]">✦ 重生记忆</button>
+            <button id="btn-hud-mute" class="mini-btn" title="音效开关 [M]">音效</button>
+            <button id="btn-hud-pause" class="mini-btn" title="菜单 [Esc]">菜单</button>
+          </div>
+        </div>
+
+        <!-- Vintage 1983 Optical Rifle Scope Overlay (PU/PSO Hunting Reticle) -->
+        <div id="scope-overlay" class="scope-overlay hidden" aria-hidden="true">
+          <div class="scope-mask"></div>
+          <div class="scope-lens">
+            <div class="scope-glass-tint"></div>
+            <svg class="scope-reticle" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer thick tapered posts -->
+              <line x1="0" y1="200" x2="148" y2="200" stroke="#0d0e0f" stroke-width="5.5" />
+              <line x1="252" y1="200" x2="400" y2="200" stroke="#0d0e0f" stroke-width="5.5" />
+              <line x1="200" y1="252" x2="200" y2="400" stroke="#0d0e0f" stroke-width="5.5" />
+              <!-- Fine optical inner crosshairs -->
+              <line x1="148" y1="200" x2="252" y2="200" stroke="#101214" stroke-width="1.2" />
+              <line x1="200" y1="120" x2="200" y2="252" stroke="#101214" stroke-width="1.2" />
+              <!-- Horizontal windage mil ticks -->
+              <line x1="164" y1="196" x2="164" y2="204" stroke="#101214" stroke-width="1.2" />
+              <line x1="182" y1="197" x2="182" y2="203" stroke="#101214" stroke-width="1.2" />
+              <line x1="218" y1="197" x2="218" y2="203" stroke="#101214" stroke-width="1.2" />
+              <line x1="236" y1="196" x2="236" y2="204" stroke="#101214" stroke-width="1.2" />
+              <!-- PSO-style ballistic drop chevrons -->
+              <path d="M194 205 L200 200 L206 205" stroke="#d43b2a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M196 220 L200 216 L204 220" stroke="#101214" stroke-width="1.3" stroke-linecap="round" />
+              <path d="M196 234 L200 230 L204 234" stroke="#101214" stroke-width="1.3" stroke-linecap="round" />
+              <circle cx="200" cy="200" r="2.2" fill="#e64532" />
+              <!-- Classic Soviet/1983 curved stadiametric rangefinder arc (bottom-left quadrant) -->
+              <line x1="108" y1="274" x2="178" y2="274" stroke="#101214" stroke-width="1.2" />
+              <path d="M108 244 Q138 262 178 268" stroke="#101214" stroke-width="1.2" fill="none" />
+              <text x="111" y="241" fill="#101214" font-size="8.5" font-family="monospace">50</text>
+              <text x="142" y="255" fill="#101214" font-size="8.5" font-family="monospace">100</text>
+              <text x="169" y="264" fill="#101214" font-size="8.5" font-family="monospace">150</text>
+              <!-- Subtle outer lens circle bevel -->
+              <circle cx="200" cy="200" r="196" stroke="rgba(218, 232, 224, 0.16)" stroke-width="2" />
+            </svg>
+            <div class="scope-readout">
+              <span id="scope-zoom" class="scope-badge">4.0× 光学镜</span>
+              <span id="scope-range" class="scope-badge">测距 -- m</span>
+              <span id="scope-breath" class="scope-badge">按住 Shift 屏息 · 滚轮调倍</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Crosshair & Prompt -->
+        <div id="crosshair" class="crosshair">
+          <div class="ch-line ch-top"></div>
+          <div class="ch-line ch-bottom"></div>
+          <div class="ch-line ch-left"></div>
+          <div class="ch-line ch-right"></div>
+          <div class="ch-dot"></div>
+        </div>
+        <div id="hit-marker" class="hit-marker hidden"></div>
+        <div id="interact-prompt" class="interact-prompt hidden"></div>
+        <div id="pointer-hint" class="pointer-hint">点击锁视角 · 右键/V 开瞄准镜 · Shift 跑/屏息 · 空格 跳 · C 蹲</div>
+
+        <!-- GTA Big Mission Banner -->
+        <div id="big-banner" class="big-banner hidden">
+          <div class="banner-rule"></div>
+          <div id="big-banner-title" class="big-banner-title">任务完成！</div>
+          <div id="big-banner-sub" class="big-banner-sub">屯里名声大涨</div>
+          <div class="banner-rule"></div>
+        </div>
+
+        <!-- Cinema Drama Subtitle -->
+        <div id="subtitle-box" class="subtitle-box hidden">
+          <img id="subtitle-avatar" src="./assets/hunter-portrait.png" alt="陈大山" class="subtitle-avatar" />
+          <div class="subtitle-body">
+            <span id="subtitle-speaker" class="subtitle-speaker">陈大山</span>
+            <span id="subtitle-text" class="subtitle-text"></span>
+          </div>
+        </div>
+
+        <!-- Bottom-Left: Brass Compass GTA Radar -->
+        <div class="hud-bottom-left">
+          <div class="radar-outer">
+            <div class="radar-frame">
+              <canvas id="radar-canvas" width="180" height="180"></canvas>
+              <div class="radar-glass"></div>
+              <div class="radar-north" id="radar-north">北</div>
+            </div>
+          </div>
+          <div id="vehicle-hud" class="vehicle-hud hidden">
+            <div class="veh-head">
+              <span class="veh-dot"></span>
+              <span id="vehicle-name" class="vehicle-name">东方红手扶拖拉机</span>
+            </div>
+            <div class="vehicle-stats">
+              <span id="vehicle-speed" class="veh-speed">0 km/h</span>
+              <span id="vehicle-cargo" class="veh-cargo">车斗 0/8</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom-Right: Dog & Tactile Key Strip -->
+        <div class="hud-bottom-right">
+          <div id="dog-status" class="dog-pill">
+            <span class="dog-badge">忠犬</span>
+            <span id="dog-status-text">大黑：跟随中 [G] 扑猎</span>
+          </div>
+          <div class="key-strip">
+            <span><kbd>Shift</kbd> 奔跑/屏息</span>
+            <span><kbd>空格</kbd> 跳跃</span>
+            <span><kbd>C</kbd> 蹲潜</span>
+            <span><kbd>右键/V</kbd> 瞄准镜</span>
+            <span><kbd>F</kbd> 载具</span>
+            <span><kbd>E</kbd> 交互</span>
+          </div>
+        </div>
+
+        <!-- Mobile / Touch Controls -->
+        <div id="touch-controls" class="touch-controls hidden">
+          <div id="touch-stick-zone" class="touch-stick-zone">
+            <div class="touch-stick-base"><div id="touch-stick-knob" class="touch-stick-knob"></div></div>
+          </div>
+          <div class="touch-actions">
+            <button id="tbtn-fire" class="tbtn tbtn-red">开火</button>
+            <button id="tbtn-aim" class="tbtn">瞄准镜</button>
+            <button id="tbtn-jump" class="tbtn">跳跃</button>
+            <button id="tbtn-crouch" class="tbtn">蹲伏</button>
+            <button id="tbtn-interact" class="tbtn tbtn-gold">交互 E</button>
+            <button id="tbtn-vehicle" class="tbtn">车 F</button>
+            <button id="tbtn-dog" class="tbtn">大黑 G</button>
+            <button id="tbtn-memory" class="tbtn">记忆</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cinematic Short-Drama Story Cutscene Overlay -->
+      <div id="story-overlay" class="story-overlay hidden">
+        <div class="story-letterbox top">
+          <div id="story-chapter" class="story-chapter">序幕 · 重生 1983</div>
+          <button id="btn-story-skip" class="btn-story-skip">跳过对话</button>
+        </div>
+        <div class="story-letterbox bottom">
+          <div class="story-stage">
+            <img id="story-portrait" src="./assets/hunter-portrait.png" alt="陈大山" class="story-portrait" />
+            <div class="story-content">
+              <div class="story-speaker-row">
+                <span id="story-speaker" class="story-speaker">陈大山</span>
+                <span id="story-role" class="story-role">重生猎手</span>
+              </div>
+              <div id="story-text" class="story-text"></div>
+              <div id="story-choices" class="story-choices hidden"></div>
+              <div id="story-next-hint" class="story-next-hint">点击画面或按 <kbd>空格</kbd> / <kbd>E</kbd> 继续 ▶</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1983 State Supply Coop Modal (国营供销社黑板报风格) -->
+      <div id="shop-modal" class="modal-backdrop hidden">
+        <div class="modal-panel shop-panel">
+          <div class="coop-banner">
+            <div class="coop-banner-left">
+              <div class="coop-seal">★ 1983 国营 ★</div>
+              <div>
+                <h2>靠山屯供销社 & 山货收购站</h2>
+                <div class="coop-motto">发展经济 · 保障供给 · 护林除害 · 现款结算</div>
+              </div>
+            </div>
+            <div class="coop-banner-right">
+              <div class="shop-cash-pill">现款 <strong id="shop-cash">¥0</strong></div>
+              <button id="btn-shop-close" class="btn-close">离开 [Esc]</button>
+            </div>
+          </div>
+
+          <div class="shop-sell-box">
+            <div class="shop-sell-info">
+              <div class="sell-title">⚖ 收购台 · 随身背篓与车斗山货</div>
+              <div id="shop-loot-summary" class="sell-summary">暂无可出售山货</div>
+            </div>
+            <button id="btn-sell-all" class="btn-primary">一键卖货换大团结</button>
+          </div>
+
+          <div class="chalkboard-label">── 供销社今日牌价与紧俏物资 ──</div>
+          <div id="shop-items" class="shop-grid"></div>
+        </div>
+      </div>
+
+      <!-- Pause Modal -->
+      <div id="pause-modal" class="modal-backdrop hidden">
+        <div class="modal-panel pause-panel">
+          <div class="coop-seal">★ 林海 1983 · 暂停 ★</div>
+          <h2>靠山屯猎王</h2>
+          <div class="pause-stats" id="pause-stats"></div>
+          <div class="controls-grid compact">
+            <div><kbd>WASD</kbd> 移动 / 驾驶</div>
+            <div><kbd>鼠标/右键</kbd> 视角 / 越肩瞄准</div>
+            <div><kbd>左键/空格</kbd> 射击 / 手刹漂移</div>
+            <div><kbd>F</kbd> 上下拖拉机 / 二八大杠</div>
+            <div><kbd>E</kbd> 拾取 / 供销社 / 接交任务</div>
+            <div><kbd>G</kbd> 叫猎犬大黑扑猎</div>
+            <div><kbd>Tab</kbd> 重生记忆脉冲</div>
+            <div><kbd>1 2 3 / Q</kbd> 换枪 / 吃烤红薯</div>
+          </div>
+          <div class="pause-actions">
+            <button id="btn-resume" class="btn-primary">继续打猎</button>
+            <button id="btn-restart" class="btn-danger">重开 1983 新档</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wasted / Cold Collapse Overlay -->
+      <div id="wasted-modal" class="modal-backdrop wasted-backdrop hidden">
+        <div class="wasted-card">
+          <div class="banner-rule"></div>
+          <div class="wasted-title">倒在雪地里</div>
+          <p id="wasted-reason" class="wasted-desc">风雪刺骨，你被巡山的屯里乡亲抬回了自家热炕头。</p>
+          <p class="wasted-note">随身未入库的猎物散落雪原，存款、枪械与车斗货物已保住。</p>
+          <div class="pause-actions">
+            <button id="btn-respawn" class="btn-primary">在热炕头醒来</button>
+            <button id="btn-wasted-restart" class="btn-secondary">彻底重开新档</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Victory Celebration Modal -->
+      <div id="victory-modal" class="modal-backdrop hidden">
+        <div class="modal-panel victory-panel">
+          <div class="coop-seal">★ 1983 · 靠山屯传奇 ★</div>
+          <h2>红砖大瓦房落成 · 靠山屯猎王！</h2>
+          <p class="victory-desc">
+            前世的遗憾彻底改写：黑风野猪王伏诛，赵老三夹着尾巴做人，媳妇闺女住上了全屯最气派的红砖大瓦房，院里停着东方红手扶拖拉机，灶台天天炖大肉！
+          </p>
+          <div id="victory-stats" class="pause-stats"></div>
+          <div class="pause-actions">
+            <button id="btn-keep-playing" class="btn-primary">继续自由逛林海</button>
+            <button id="btn-victory-restart" class="btn-secondary">再重生一次</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
